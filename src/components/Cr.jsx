@@ -1,30 +1,25 @@
-﻿import { useEffect, useState } from 'react';
-import './App.css';
+import { useState } from 'react';
+import { useGetData } from '../hooks/useGetData';
 
-function App() {
-	const [users, setUsers] = useState([]);
+import '.././App.css';
+
+function Cr() {
 	const [showUsers, setShowUsers] = useState(false);
+
+	const users = useGetData(showUsers);
+
+	const requiredFirstDigit = '2';
 
 	const formatPhone = phone => phone.split(' x')[0];
 
-	useEffect(() => {
-		async function getData() {
-			const res = await fetch('https://jsonplaceholder.typicode.com/users');
-			const data = await res.json();
-			setUsers(data);
-		}
-
-		getData();
-	}, []);
-
 	const filteredUsers = users.filter(user => {
 		const firstDigit = user.phone.replace(/\D/g, '')[0];
-		return firstDigit === '1';
+		return firstDigit === requiredFirstDigit;
 	});
 
 	return (
 		<div className='app'>
-			<h1>Users</h1>
+			<h1>Super Users</h1>
 			<button onClick={() => setShowUsers(prev => !prev)}>
 				{showUsers ? 'Скрыть данные' : 'Показать данные'}
 			</button>
@@ -42,4 +37,4 @@ function App() {
 	);
 }
 
-export default App;
+export default Cr;
