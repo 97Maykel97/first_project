@@ -1,38 +1,20 @@
-import { useState } from 'react';
-import { useGetData } from '../hooks/useGetData';
-
+import { useStore } from '../store';
 import '.././App.css';
-
 function Cr() {
-	const [showUsers, setShowUsers] = useState(false);
-
-	const users = useGetData(showUsers);
-
-	const requiredFirstDigit = '2';
-
-	const formatPhone = phone => phone.split(' x')[0];
-
-	const filteredUsers = users.filter(user => {
-		const firstDigit = user.phone.replace(/\D/g, '')[0];
-		return firstDigit === requiredFirstDigit;
-	});
+	const showUsers = useStore(state => state.showUsers);
+	if (!showUsers) {
+		return (
+			<div>
+				<hr />
+				<p>Данных пока нет</p>
+			</div>
+		);
+	}
 
 	return (
-		<div className='app'>
-			<h1>Super Users</h1>
-			<button onClick={() => setShowUsers(prev => !prev)}>
-				{showUsers ? 'Скрыть данные' : 'Показать данные'}
-			</button>
-			{showUsers && (
-				<div className='users-list'>
-					{filteredUsers.map(user => (
-						<div className='user-item' key={user.id}>
-							<br />
-							{user.name} {user.email} <br /> {formatPhone(user.phone)}
-						</div>
-					))}
-				</div>
-			)}
+		<div>
+			<hr />
+			<p>Я получаю данные из контекста.</p>
 		</div>
 	);
 }

@@ -1,10 +1,10 @@
-﻿import { useState } from 'react';
 import { useGetData } from '../hooks/useGetData';
-
-import '.././App.css';
+import { useStore } from '../store';
+import '../App.css';
 
 function App() {
-	const [showUsers, setShowUsers] = useState(false);
+	const showUsers = useStore(state => state.showUsers);
+	const toggleShowUsers = useStore(state => state.toggleShowUsers);
 
 	const users = useGetData(showUsers);
 
@@ -20,7 +20,7 @@ function App() {
 	return (
 		<div className='app'>
 			<h1>Users</h1>
-			<button onClick={() => setShowUsers(prev => !prev)}>
+			<button onClick={toggleShowUsers}>
 				{showUsers ? 'Скрыть данные' : 'Показать данные'}
 			</button>
 			{showUsers && (
