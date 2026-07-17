@@ -1,7 +1,7 @@
 ﻿import { useState } from 'react';
 import { useGetData } from '../hooks/useGetData';
 
-import '.././App.css';
+import '../App.css';
 
 function App() {
 	const [showUsers, setShowUsers] = useState(false);
@@ -10,7 +10,7 @@ function App() {
 
 	const requiredFirstDigit = '1';
 
-	const formatPhone = phone => phone.split(' x')[0];
+	const formatPhone = (phone: string) => phone.split(' x')[0];
 
 	const filteredUsers = users.filter(user => {
 		const firstDigit = user.phone.replace(/\D/g, '')[0];
